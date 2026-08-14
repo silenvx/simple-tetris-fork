@@ -31,6 +31,13 @@ export const useTetris = () => {
         dispatch({ type: 'hardDrop', pieceId: stateRef.current.pieceId })
         return
       }
+      if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+        if (stateRef.current.over) return
+        e.preventDefault()
+        if (e.repeat) return
+        dispatch({ type: 'togglePause' })
+        return
+      }
       const actions: Record<string, GameAction> = {
         ArrowLeft: { type: 'move', dx: -1 },
         ArrowRight: { type: 'move', dx: 1 },

@@ -16,5 +16,7 @@ export const gameReducer = (state: GameState, action: GameAction): GameState => 
       return state.pieceId === action.pieceId ? hardDrop(state) : state
     case 'restart':
       return newGame()
+    case 'togglePause':
+      return state.over ? state : { ...state, paused: !state.paused }
   }
 }

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { emptyBoard } from './board'
+import { TETROMINOES } from './tetrominoes'
 import { hardDrop, lockPiece, newGame, step } from './transitions'
 import type { GameState } from './types'
 
@@ -60,11 +61,44 @@ describe('hardDrop', () => {
     expect(next.board[19][5]).toBe('#abc')
     expect(next.pieceId).toBe(state.pieceId + 1)
   })
+
+  it('paused 状態では同一の state 参照を返す', () => {
+    const state = stateWith({ paused: true })
+    expect(hardDrop(state)).toBe(state)
+  })
 })
 
 describe('step', () => {
   it('over 状態では同一の state 参照を返す', () => {
     const state = stateWith({ over: true })
     expect(step(state)).toBe(state)
+  })
+
+  it('paused 状態では同一の state 参照を返す', () => {
+    const state = stateWith({ paused: true })
+    expect(step(state)).toBe(state)
+  })
+})
+
+describe('newGame', () => {
+  it('next は 0-6 の有効な index で、bag は残り 5 枚を保持する', () => {
+    const state = newGame()
+    expect(state.next).toBeGreaterThanOrEqual(0)
+    expect(state.next).toBeLessThanOrEqual(6)
+    expect(state.bag.length).toBe(5)
+    expect(state.paused).toBe(false)
+  })
+})
+
+describe('lockPiece の 7-bag 消費', () => {
+  it('lockPiece 後の piece は直前の next と一致する (プレビューと実際のスポーンが食い違わない)', () => {
+    const state = stateWith({
+      board: emptyBoard(),
+      piece: { shape: square, color: '#abc', x: 4, y: 18 },
+    })
+    const expected = TETROMINOES[state.next]
+    const next = lockPiece(state)
+    expect(next.piece.shape).toEqual(expected.shape)
+    expect(next.piece.color).toBe(expected.color)
   })
 })

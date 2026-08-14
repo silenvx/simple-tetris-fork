@@ -18,3 +18,9 @@ body {
   gap: 12px;
   position: relative;
 }
+
+.board-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}

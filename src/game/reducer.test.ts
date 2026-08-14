@@ -14,12 +14,29 @@ describe('gameReducer', () => {
     expect(next.pieceId).toBe(state.pieceId + 1)
   })
 
-  it('over 中は tick / move / rotate / softDrop が同一の state 参照を返す', () => {
+  it('over 中は tick / move / rotate / softDrop / togglePause が同一の state 参照を返す', () => {
     const state = { ...newGame(), over: true }
     expect(gameReducer(state, { type: 'tick' })).toBe(state)
     expect(gameReducer(state, { type: 'move', dx: 1 })).toBe(state)
     expect(gameReducer(state, { type: 'rotate' })).toBe(state)
     expect(gameReducer(state, { type: 'softDrop' })).toBe(state)
+    expect(gameReducer(state, { type: 'togglePause' })).toBe(state)
+  })
+
+  it('paused 中は tick / move / rotate / softDrop が同一の state 参照を返す', () => {
+    const state = { ...newGame(), paused: true }
+    expect(gameReducer(state, { type: 'tick' })).toBe(state)
+    expect(gameReducer(state, { type: 'move', dx: 1 })).toBe(state)
+    expect(gameReducer(state, { type: 'rotate' })).toBe(state)
+    expect(gameReducer(state, { type: 'softDrop' })).toBe(state)
+  })
+
+  it('togglePause で paused が反転する', () => {
+    const state = newGame()
+    const paused = gameReducer(state, { type: 'togglePause' })
+    expect(paused.paused).toBe(true)
+    const resumed = gameReducer(paused, { type: 'togglePause' })
+    expect(resumed.paused).toBe(false)
   })
 
   it('restart で初期状態に戻る', () => {

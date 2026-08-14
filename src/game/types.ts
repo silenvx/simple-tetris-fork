@@ -15,6 +15,9 @@ export interface GameState {
   pieceId: number
   score: number
   over: boolean
+  next: number
+  bag: number[]
+  paused: boolean
 }
 
 export type GameAction =
@@ -24,3 +27,4 @@ export type GameAction =
   | { type: 'softDrop' }
   | { type: 'hardDrop'; pieceId: number }
   | { type: 'restart' }
+  | { type: 'togglePause' }

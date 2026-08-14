@@ -1,0 +1,10 @@
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.85);
+  font-size: 2rem;
+  font-weight: bold;
+}
