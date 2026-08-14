@@ -50,11 +50,27 @@
       .desc {
         font-size: 0.85rem;
         color: #94a3b8;
+        visibility: hidden;
+      }
+      body.revealed .desc {
+        visibility: visible;
+      }
+      .reveal-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        cursor: pointer;
       }
     </style>
   </head>
   <body>
     <h1>simple-tetris-fork</h1>
+    <label class="reveal-toggle">
+      <input type="checkbox" id="reveal" />
+      実装内容を表示
+    </label>
     <ul>
       <li>
         <a href="base/">
@@ -81,5 +97,10 @@
         </a>
       </li>
     </ul>
+    <script>
+      document.getElementById('reveal').addEventListener('change', (e) => {
+        document.body.classList.toggle('revealed', e.target.checked)
+      })
+    </script>
   </body>
 </html>
