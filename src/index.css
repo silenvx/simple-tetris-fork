@@ -18,3 +18,12 @@ body {
   gap: 12px;
   position: relative;
 }
+
+.score-panel {
+  display: flex;
+  gap: 16px;
+}
+
+.score-panel .best {
+  color: #eab308;
+}

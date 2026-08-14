@@ -5,12 +5,12 @@ import { ScorePanel } from './components/ScorePanel'
 import { useTetris } from './hooks/useTetris'
 
 export default function App() {
-  const { state, restart } = useTetris()
+  const { state, best, restart } = useTetris()
 
   return (
     <div className="game">
-      <ScorePanel score={state.score} />
-      <Board board={state.board} piece={state.piece} />
+      <ScorePanel score={state.score} best={best} />
+      <Board board={state.board} piece={state.piece} over={state.over} />
       {state.over && <GameOverOverlay onRestart={restart} />}
       <HelpBar />
     </div>

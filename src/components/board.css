@@ -6,8 +6,19 @@
   background: #1e293b;
   border: 2px solid #475569;
   padding: 1px;
+  transition: filter 0.3s ease;
+}
+
+.board-over {
+  filter: grayscale(0.85) brightness(0.55);
 }
 
 .cell {
   background: #0f172a;
+}
+
+.cell-ghost {
+  opacity: 0.3;
+  outline: 1px solid rgba(255, 255, 255, 0.4);
+  outline-offset: -1px;
 }

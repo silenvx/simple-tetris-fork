@@ -3,12 +3,22 @@ import type { Board as BoardState, Piece } from '../game/types'
 import { Cell } from './Cell'
 import './board.css'
 
-export function Board({ board, piece }: { board: BoardState; piece: Piece }) {
+export function Board({
+  board,
+  piece,
+  over = false,
+}: {
+  board: BoardState
+  piece: Piece
+  over?: boolean
+}) {
   const display = composeDisplay(board, piece)
   return (
-    <div className="board">
+    <div className={over ? 'board board-over' : 'board'}>
       {display.flatMap((row, y) =>
-        row.map((color, x) => <Cell key={`${y}-${x}`} color={color} />),
+        row.map((cell, x) => (
+          <Cell key={`${y}-${x}`} color={cell.color} ghost={cell.ghost} />
+        )),
       )}
     </div>
   )

@@ -1,11 +1,13 @@
-import { useEffect, useLayoutEffect, useReducer, useRef } from 'react'
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { DROP_MS } from '../game/constants'
 import { gameReducer } from '../game/reducer'
 import { newGame } from '../game/transitions'
 import type { GameAction } from '../game/types'
+import { loadBestScore, saveBestScore } from '../highscore'
 
 export const useTetris = () => {
   const [state, dispatch] = useReducer(gameReducer, undefined, newGame)
+  const [best, setBest] = useState(loadBestScore)
   const stateRef = useRef(state)
 
   // useLayoutEffect で commit と同一タスク内に ref を同期する: paint 後に届く
@@ -47,5 +49,11 @@ export const useTetris = () => {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  return { state, restart: () => dispatch({ type: 'restart' }) }
+  useEffect(() => {
+    if (!state.over || state.score <= best) return
+    setBest(state.score)
+    saveBestScore(state.score)
+  }, [state.over, state.score, best])
+
+  return { state, best, restart: () => dispatch({ type: 'restart' }) }
 }
