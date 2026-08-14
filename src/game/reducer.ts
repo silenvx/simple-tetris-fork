@@ -16,5 +16,9 @@ export const gameReducer = (state: GameState, action: GameAction): GameState => 
       return state.pieceId === action.pieceId ? hardDrop(state) : state
     case 'restart':
       return newGame()
+    case 'clearRowFlash':
+      return { ...state, clearedRows: [] }
+    case 'clearDropFlash':
+      return { ...state, dropEffect: null }
   }
 }

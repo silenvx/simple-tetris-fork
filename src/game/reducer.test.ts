@@ -22,6 +22,20 @@ describe('gameReducer', () => {
     expect(gameReducer(state, { type: 'softDrop' })).toBe(state)
   })
 
+  it('clearRowFlash で clearedRows が空になる', () => {
+    const state = { ...newGame(), clearedRows: [18, 19] }
+    expect(gameReducer(state, { type: 'clearRowFlash' }).clearedRows).toEqual([])
+  })
+
+  it('clearDropFlash で dropEffect が null になる', () => {
+    const shape = [[1]]
+    const state = {
+      ...newGame(),
+      dropEffect: { x: 0, y: 0, shape, color: '#abc' },
+    }
+    expect(gameReducer(state, { type: 'clearDropFlash' }).dropEffect).toBeNull()
+  })
+
   it('restart で初期状態に戻る', () => {
     const state = { ...newGame(), score: 500, over: true, pieceId: 7 }
     const next = gameReducer(state, { type: 'restart' })

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useReducer, useRef } from 'react'
-import { DROP_MS } from '../game/constants'
+import { DROP_FLASH_MS, DROP_MS, LINE_CLEAR_FLASH_MS } from '../game/constants'
 import { gameReducer } from '../game/reducer'
 import { newGame } from '../game/transitions'
 import type { GameAction } from '../game/types'
@@ -46,6 +46,20 @@ export const useTetris = () => {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  // ライン消去のロジック (行削除・スコア加算) は lockPiece で即時に確定しており、
+  // ここで管理するのは表示レイヤーのフラッシュ演出のみ (盤面状態を遅延させない)
+  useEffect(() => {
+    if (state.clearedRows.length === 0) return
+    const timer = setTimeout(() => dispatch({ type: 'clearRowFlash' }), LINE_CLEAR_FLASH_MS)
+    return () => clearTimeout(timer)
+  }, [state.clearedRows])
+
+  useEffect(() => {
+    if (!state.dropEffect) return
+    const timer = setTimeout(() => dispatch({ type: 'clearDropFlash' }), DROP_FLASH_MS)
+    return () => clearTimeout(timer)
+  }, [state.dropEffect])
 
   return { state, restart: () => dispatch({ type: 'restart' }) }
 }

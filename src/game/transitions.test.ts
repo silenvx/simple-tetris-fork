@@ -35,6 +35,27 @@ describe('lockPiece', () => {
     expect(next.pieceId).toBe(state.pieceId + 1)
   })
 
+  it('消去した行の index を clearedRows に記録する (フラッシュ演出の対象行)', () => {
+    const board = emptyBoard()
+    for (let x = 0; x < 8; x++) {
+      board[18][x] = '#fff'
+      board[19][x] = '#fff'
+    }
+    const state = stateWith({
+      board,
+      piece: { shape: square, color: '#abc', x: 8, y: 18 },
+    })
+    expect(lockPiece(state).clearedRows).toEqual([18, 19])
+  })
+
+  it('行が消えなければ clearedRows は空になる', () => {
+    const state = stateWith({
+      board: emptyBoard(),
+      piece: { shape: square, color: '#abc', x: 4, y: 18 },
+    })
+    expect(lockPiece(state).clearedRows).toEqual([])
+  })
+
   it('次のミノがスポーン位置で衝突すると over になる', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0)
     const board = emptyBoard()
@@ -60,11 +81,29 @@ describe('hardDrop', () => {
     expect(next.board[19][5]).toBe('#abc')
     expect(next.pieceId).toBe(state.pieceId + 1)
   })
+
+  it('着地位置を dropEffect に記録する (着地演出の対象)', () => {
+    const state = stateWith({
+      board: emptyBoard(),
+      piece: { shape: square, color: '#abc', x: 4, y: 0 },
+    })
+    expect(hardDrop(state).dropEffect).toEqual({ x: 4, y: 18, shape: square, color: '#abc' })
+  })
 })
 
 describe('step', () => {
   it('over 状態では同一の state 参照を返す', () => {
     const state = stateWith({ over: true })
     expect(step(state)).toBe(state)
+  })
+
+  it('自然落下でのロックは dropEffect を書き換えない (ハードドロップ専用の演出)', () => {
+    const board = emptyBoard()
+    const state = stateWith({
+      board,
+      piece: { shape: square, color: '#abc', x: 4, y: 18 },
+      dropEffect: { x: 0, y: 0, shape: square, color: '#prev' },
+    })
+    expect(step(state).dropEffect).toEqual({ x: 0, y: 0, shape: square, color: '#prev' })
   })
 })

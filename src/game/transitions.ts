@@ -10,6 +10,8 @@ export const newGame = (): GameState => ({
   pieceId: 0,
   score: 0,
   over: false,
+  clearedRows: [],
+  dropEffect: null,
 })
 
 export const lockPiece = (state: GameState): GameState => {
@@ -21,6 +23,9 @@ export const lockPiece = (state: GameState): GameState => {
       }
     }),
   )
+  const clearedRows = board
+    .map((row, y) => (row.every((cell) => cell !== null) ? y : -1))
+    .filter((y) => y !== -1)
   const remaining = board.filter((row) => row.some((cell) => cell === null))
   const cleared = ROWS - remaining.length
   while (remaining.length < ROWS) {
@@ -33,6 +38,8 @@ export const lockPiece = (state: GameState): GameState => {
     pieceId: state.pieceId + 1,
     score: state.score + scoreForClear(cleared),
     over: collides(remaining, piece.shape, piece.x, piece.y),
+    clearedRows,
+    dropEffect: state.dropEffect,
   }
 }
 
@@ -66,5 +73,15 @@ export const hardDrop = (state: GameState): GameState => {
   while (!collides(state.board, state.piece.shape, state.piece.x, y + 1)) {
     y++
   }
-  return lockPiece({ ...state, piece: { ...state.piece, y } })
+  const droppedPiece = { ...state.piece, y }
+  const locked = lockPiece({ ...state, piece: droppedPiece })
+  return {
+    ...locked,
+    dropEffect: {
+      x: droppedPiece.x,
+      y: droppedPiece.y,
+      shape: droppedPiece.shape,
+      color: droppedPiece.color,
+    },
+  }
 }

@@ -1,3 +1,36 @@
+:root,
+[data-theme='dark'] {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --board-bg: #1e293b;
+  --board-border: #475569;
+  --cell-bg: #0f172a;
+  --flash-color: rgba(255, 255, 255, 0.85);
+  --mino-i: #06b6d4;
+  --mino-o: #eab308;
+  --mino-t: #a855f7;
+  --mino-s: #22c55e;
+  --mino-z: #ef4444;
+  --mino-j: #3b82f6;
+  --mino-l: #f97316;
+}
+
+[data-theme='light'] {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --board-bg: #e2e8f0;
+  --board-border: #94a3b8;
+  --cell-bg: #f1f5f9;
+  --flash-color: rgba(59, 130, 246, 0.5);
+  --mino-i: #0891b2;
+  --mino-o: #ca8a04;
+  --mino-t: #9333ea;
+  --mino-s: #16a34a;
+  --mino-z: #dc2626;
+  --mino-j: #2563eb;
+  --mino-l: #ea580c;
+}
+
 * {
   margin: 0;
   box-sizing: border-box;
@@ -5,8 +38,8 @@
 
 body {
   font-family: system-ui, sans-serif;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .game {

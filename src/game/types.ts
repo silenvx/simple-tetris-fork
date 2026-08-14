@@ -9,12 +9,21 @@ export interface Piece {
   y: number
 }
 
+export interface DropEffect {
+  x: number
+  y: number
+  shape: Shape
+  color: string
+}
+
 export interface GameState {
   board: Board
   piece: Piece
   pieceId: number
   score: number
   over: boolean
+  clearedRows: number[]
+  dropEffect: DropEffect | null
 }
 
 export type GameAction =
@@ -24,3 +33,5 @@ export type GameAction =
   | { type: 'softDrop' }
   | { type: 'hardDrop'; pieceId: number }
   | { type: 'restart' }
+  | { type: 'clearRowFlash' }
+  | { type: 'clearDropFlash' }
