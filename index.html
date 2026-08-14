@@ -32,34 +32,39 @@
         gap: 12px;
         width: min(480px, 100%);
       }
-      a {
-        display: block;
-        color: #e2e8f0;
-        text-decoration: none;
-        padding: 12px 16px;
+      li {
         border: 1px solid #334155;
         border-radius: 8px;
         background: #1e293b;
       }
-      a:hover {
-        border-color: #3b82f6;
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
       }
-      .title {
+      a {
+        color: #e2e8f0;
+        text-decoration: none;
         font-weight: bold;
+      }
+      a:hover {
+        color: #3b82f6;
       }
       .desc {
         font-size: 0.85rem;
         color: #94a3b8;
+        padding: 0 16px 12px;
         visibility: hidden;
       }
-      body.revealed .desc {
+      li.revealed .desc {
         visibility: visible;
       }
       .reveal-toggle {
         display: flex;
         align-items: center;
-        gap: 8px;
-        font-size: 0.85rem;
+        gap: 6px;
+        font-size: 0.8rem;
         color: #94a3b8;
         cursor: pointer;
       }
@@ -67,39 +72,53 @@
   </head>
   <body>
     <h1>simple-tetris-fork</h1>
-    <label class="reveal-toggle">
-      <input type="checkbox" id="reveal" />
-      実装内容を表示
-    </label>
     <ul>
       <li>
-        <a href="base/">
-          <div class="title">base</div>
-          <div class="desc">元 PRD ベースライン (docs/PRD.md の初期状態)</div>
-        </a>
+        <div class="row">
+          <a href="base/">base</a>
+          <label class="reveal-toggle">
+            <input type="checkbox" class="reveal-checkbox" />
+            実装内容を表示
+          </label>
+        </div>
+        <div class="desc">元 PRD ベースライン (docs/PRD.md の初期状態)</div>
       </li>
       <li>
-        <a href="round1/">
-          <div class="title">round1</div>
-          <div class="desc">#2 ゴーストピース / #5 ハイスコア保存 / #10 GameOver演出改善</div>
-        </a>
+        <div class="row">
+          <a href="round1/">round1</a>
+          <label class="reveal-toggle">
+            <input type="checkbox" class="reveal-checkbox" />
+            実装内容を表示
+          </label>
+        </div>
+        <div class="desc">#2 ゴーストピース / #5 ハイスコア保存 / #10 GameOver演出改善</div>
       </li>
       <li>
-        <a href="round2/">
-          <div class="title">round2</div>
-          <div class="desc">#1 ネクスト表示+7-bag / #4 ポーズ</div>
-        </a>
+        <div class="row">
+          <a href="round2/">round2</a>
+          <label class="reveal-toggle">
+            <input type="checkbox" class="reveal-checkbox" />
+            実装内容を表示
+          </label>
+        </div>
+        <div class="desc">#1 ネクスト表示+7-bag / #4 ポーズ</div>
       </li>
       <li>
-        <a href="round3/">
-          <div class="title">round3</div>
-          <div class="desc">#7 ライン消去・ドロップ演出 / #9 テーマ切替</div>
-        </a>
+        <div class="row">
+          <a href="round3/">round3</a>
+          <label class="reveal-toggle">
+            <input type="checkbox" class="reveal-checkbox" />
+            実装内容を表示
+          </label>
+        </div>
+        <div class="desc">#7 ライン消去・ドロップ演出 / #9 テーマ切替</div>
       </li>
     </ul>
     <script>
-      document.getElementById('reveal').addEventListener('change', (e) => {
-        document.body.classList.toggle('revealed', e.target.checked)
+      document.querySelectorAll('.reveal-checkbox').forEach((checkbox) => {
+        checkbox.addEventListener('change', (e) => {
+          e.target.closest('li').classList.toggle('revealed', e.target.checked)
+        })
       })
     </script>
   </body>
